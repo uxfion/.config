@@ -49,47 +49,6 @@ alias ta='tmux attach -t'
 
 alias lzg='lazygit'
 
-alias diff='kitten diff'
-alias icat='kitten icat'
-alias gdiff='git difftool --no-symlinks --dir-diff'
-alias lsh='ls --hyperlink=auto'
-# alias down='kitten transfer'
-# alias up='kitten transfer --direction=upload'
-down() {
-    kitten transfer "$@" /Users/lecter/Downloads/
-}
-up() {
-    kitten transfer --direction=upload "$@" ./
-}
-
-op() {
-    local input="$1"
-    IFS=',' read -ra tags <<< "$input"
-    for tag in "${tags[@]}"; do
-        ido ollama pull "$tag"
-    done
-}
-
-hf_download() {
-    local input="$1"
-    IFS=',' read -ra tags <<< "$input"
-    for tag in "${tags[@]}"; do
-        ido huggingface-cli download "$tag"
-    done
-}
-
-hf_download_dataset() {
-    local input="$1"
-    IFS=',' read -ra tags <<< "$input"
-    for tag in "${tags[@]}"; do
-        ido huggingface-cli download --repo-type dataset "$tag"
-    done
-}
-
-wez() {
-    export TERM_PROGRAM=WezTerm
-}
-
 install_config() {
     bash <(curl https://raw.githubusercontent.com/uxfion/.config/main/bin/install.sh)
 }
