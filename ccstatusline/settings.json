@@ -137,7 +137,8 @@
         },
         "metadata": {
           "windowSeconds": "60",
-          "label": ""
+          "label": "",
+          "hide": "no-data"
         }
       },
       {
