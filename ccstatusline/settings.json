@@ -106,8 +106,7 @@
         "type": "tokens-total",
         "color": "ansi256:188",
         "metadata": {},
-        "rawValue": true,
-        "bold": true
+        "rawValue": true
       },
       {
         "id": "s-hit",
