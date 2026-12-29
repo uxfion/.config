@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "lines": [
     [
       {
@@ -9,19 +9,15 @@
         "rawValue": true
       },
       {
-        "id": "12",
-        "type": "context-length",
-        "color": "brightBlack",
-        "rawValue": false,
-        "merge": true
-      },
-      {
         "id": "13",
         "type": "context-bar",
         "color": "green",
         "rawValue": true,
         "metadata": {
-          "display": "progress-short"
+          "display": "slider"
+        },
+        "numberFormat": {
+          "style": "whole"
         }
       },
       {
@@ -29,62 +25,150 @@
         "type": "git-branch",
         "color": "yellow",
         "rawValue": false,
-        "merge": true
+        "merge": true,
+        "metadata": {
+          "hide": "no-git"
+        }
       },
       {
         "id": "4",
         "type": "git-changes",
-        "color": "yellow"
+        "color": "yellow",
+        "metadata": {
+          "hide": "no-git"
+        }
       }
     ],
     [
       {
+        "id": "s-in",
+        "type": "custom-symbol",
+        "customSymbol": "↑",
+        "color": "ansi256:80",
+        "merge": "no-padding",
+        "metadata": {
+          "hide": "merge-target-hidden"
+        }
+      },
+      {
         "id": "5",
         "type": "tokens-input",
-        "color": "brightBlack",
-        "rawValue": false
+        "color": "ansi256:188",
+        "rawValue": true,
+        "metadata": {}
+      },
+      {
+        "id": "s-out",
+        "type": "custom-symbol",
+        "customSymbol": "↓",
+        "color": "ansi256:114",
+        "merge": "no-padding",
+        "metadata": {
+          "hide": "merge-target-hidden"
+        }
       },
       {
         "id": "6",
         "type": "tokens-output",
-        "color": "brightBlack"
+        "color": "ansi256:188",
+        "metadata": {},
+        "rawValue": true
+      },
+      {
+        "id": "s-cache",
+        "type": "custom-symbol",
+        "customSymbol": "≡",
+        "color": "ansi256:179",
+        "merge": "no-padding",
+        "metadata": {
+          "hide": "merge-target-hidden"
+        }
       },
       {
         "id": "7",
         "type": "tokens-cached",
-        "color": "brightBlack"
+        "color": "ansi256:188",
+        "metadata": {},
+        "rawValue": true
+      },
+      {
+        "id": "s-total",
+        "type": "custom-symbol",
+        "customSymbol": "Σ",
+        "color": "ansi256:176",
+        "merge": "no-padding",
+        "metadata": {
+          "hide": "merge-target-hidden"
+        }
       },
       {
         "id": "8",
         "type": "tokens-total",
-        "color": "brightBlack"
+        "color": "ansi256:188",
+        "metadata": {},
+        "rawValue": true,
+        "bold": true
+      },
+      {
+        "id": "s-hit",
+        "type": "custom-text",
+        "customText": "hit ",
+        "color": "ansi256:110",
+        "merge": "no-padding",
+        "metadata": {
+          "hide": "merge-target-hidden"
+        }
+      },
+      {
+        "id": "cache-hit",
+        "type": "cache-hit-rate",
+        "color": "ansi256:188",
+        "metadata": {
+          "cacheScopeSession": "true",
+          "hide": "empty"
+        },
+        "rawValue": true
+      },
+      {
+        "id": "output-speed",
+        "type": "output-speed",
+        "color": "ansi256:110",
+        "numberFormat": {
+          "style": "whole"
+        },
+        "metadata": {
+          "windowSeconds": "60",
+          "label": "",
+          "hide": "no-data"
+        }
       },
       {
         "id": "9",
         "type": "session-cost",
-        "color": "brightRed",
+        "color": "ansi256:246",
         "rawValue": true
       },
       {
         "id": "a6074ef9-3ce5-4b10-b963-909990241770",
         "type": "skills",
         "metadata": {
-          "mode": "list"
+          "mode": "list",
+          "hide": "empty"
         },
-        "rawValue": false
+        "rawValue": true,
+        "color": "ansi256:246"
       }
     ],
     [
       {
         "id": "10",
         "type": "custom-command",
-        "commandPath": "bunx -y ccusage@latest statusline",
-        "timeout": 60000
+        "commandPath": "sh ~/.config/ccstatusline/usage-line.sh",
+        "timeout": 5000,
+        "preserveColors": true
       }
     ]
   ],
-  "flexMode": "full-until-compact",
-  "compactThreshold": 60,
   "colorLevel": 2,
   "defaultSeparator": "  ",
   "defaultPadding": "",
@@ -101,5 +185,11 @@
     "startCaps": [],
     "endCaps": [],
     "autoAlign": false
-  }
+  },
+  "numberFormat": {
+    "token": {
+      "style": "compact"
+    }
+  },
+  "customCommandCacheTtlSeconds": 30
 }
